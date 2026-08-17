@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asisten Dokumen AI</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', sans-serif; max-width: 700px; margin: 2rem auto; padding: 0 1rem; line-height: 1.6; }
+        h1 { color: #1e40af; text-align: center; margin-bottom: 2rem; }
+        .card { background: #f8fafc; padding: 2rem; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); margin-bottom: 1.5rem; }
+        label { display: block; font-weight: 600; margin: 1rem 0 0.3rem; color: #334155; }
+        input[type="file"], input[type="text"] { width: 100%; padding: 0.75rem; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 1rem; }
+        button { width: 100%; padding: 0.9rem; background: #2563eb; color: white; border: none; border-radius: 6px; font-size: 1.1rem; font-weight: 600; cursor: pointer; margin-top: 1.5rem; transition: background 0.2s; }
+        button:hover { background: #1d4ed8; }
+        .hasil { background: #f0fdf4; border-left: 4px solid #22c55e; padding: 1.25rem; border-radius: 6px; margin-top: 1.5rem; }
+        .error { background: #fef2f2; border-left: 4px solid #ef4444; padding: 1.25rem; border-radius: 6px; margin-top: 1.5rem; color: #dc2626; }
+    </style>
+</head>
+<body>
+    <h1>📄 Asisten Dokumen AI</h1>
+    
+    <div class="card">
+        <form method="post" action="/tanya" enctype="multipart/form-data">
+            <label for="berkas">Unggah Berkas (PDF / DOCX / TXT)</label>
+            <input type="file" id="berkas" name="berkas" accept=".pdf,.docx,.txt" required>
+            
+            <label for="pertanyaan">Apa yang ingin Anda tanyakan?</label>
+            <input type="text" id="pertanyaan" name="pertanyaan" placeholder="Contoh: Apa kesimpulan utama dokumen ini?" required>
+            
+            <button type="submit">🔍 Tanya AI</button>
+        </form>
+    </div>
+
+    {% if error %}
+    <div class="error">
+        <strong>⚠️ Terjadi Kesalahan:</strong><br>
+        {{ error }}
+    </div>
+    {% endif %}
+
+    {% if hasil %}
+    <div class="hasil">
+        <strong>✅ Jawaban AI:</strong><br><br>
+        {{ hasil | replace("\n", "<br>") | safe }}
+    </div>
+    {% endif %}
+</body>
+</html>
